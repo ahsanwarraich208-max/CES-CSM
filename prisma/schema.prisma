@@ -1,0 +1,229 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("MONGODB_URI")
+}
+
+enum EventCategory {
+  CES
+  CSM
+}
+
+enum SubmissionType {
+  MEMBERSHIP
+  CONTACT
+}
+
+enum MediaCategory {
+  GALLERY
+  HOME
+  ABOUT
+  ACHIEVEMENTS
+  EVENT
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+}
+
+enum MediaPlacement {
+  GALLERY
+  HOME_HERO
+  HOME_STORIES
+  HOME_INVOLVEMENT
+  ACHIEVEMENTS_HERO
+  ACHIEVEMENTS_FEATURED
+}
+
+model User {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  username     String   @unique
+  passwordHash String
+  role         String
+  permissions  String[] @default([])
+}
+
+model Event {
+  id                 String           @id @default(auto()) @map("_id") @db.ObjectId
+  title              String
+  slug               String           @unique
+  date               DateTime
+  day                String           @default("")
+  venue              String           @default("")
+  time               String           @default("")
+  participantCount   Int              @default(0)
+  maleParticipants   String[]         @default([])
+  femaleParticipants String[]         @default([])
+  totalBudget        Float?
+  totalExpenses      Float?
+  remarks            String?
+  category           EventCategory
+  shortDescription   String
+  fullDescription    String
+  coverImageUrl      String
+  galleryImageUrls   String[]         @default([])
+  speakers           String[]         @default([])
+  mediaUrls          String[]         @default([])
+  comingSoon         Boolean          @default(false)
+  registrationLink   String           @default("#")
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+  responsibilities   Responsibility[]
+}
+
+model InternalEvent {
+  id                  String   @id @default(auto()) @map("_id") @db.ObjectId
+  title               String
+  date                DateTime
+  venue               String   @default("")
+  time                String   @default("")
+  category            String   @default("CES")
+  participantCount    Int      @default(0)
+  maleParticipants    String[] @default([])
+  femaleParticipants  String[] @default([])
+  budget              Float?
+  expenses            Float?
+  budgetFileName      String?
+  budgetFileType      String?
+  budgetFileData      String?
+  expensesFileName    String?
+  expensesFileType    String?
+  expensesFileData    String?
+  shortDescription    String   @default("")
+  detailedDescription String   @default("")
+  guests              String[] @default([])
+  customValues        String[] @default([])
+  comingSoon          Boolean  @default(false)
+  executed            Boolean?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model EventCalendarColumn {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  title     String   @unique
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+model Responsibility {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  eventId       String   @db.ObjectId
+  event         Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  memberName    String
+  roleDuty      String
+  attendance    String   @default("")
+  taskCompleted String   @default("")
+  remarks       String   @default("")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model EventResponsibility {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  eventType   String
+  eventId     String   @db.ObjectId
+  eventTitle  String
+  memberId    String?  @db.ObjectId
+  memberName  String   @default("")
+  department  String?
+  rollNumber  String   @default("")
+  designation String?
+  duty        String   @default("")
+  extraFields Json?
+  fileName    String?
+  fileType    String?
+  fileData    String?
+  hasFile     Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Member {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  name        String
+  role        String
+  designation String   @default("")
+  email       String?
+  rollNumber  String?
+  program     String?
+  photoUrl    String
+  order       Int      @default(0)
+  isExecutive Boolean  @default(false)
+  group       String   @default("General")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model TimetableSlot {
+  id       String   @id @default(auto()) @map("_id") @db.ObjectId
+  timeSlot String
+  day      String
+  members  String[] @default([])
+  heads    String[] @default([])
+  execs    String[] @default([])
+
+  @@unique([timeSlot, day])
+}
+
+model Submission {
+  id          String         @id @default(auto()) @map("_id") @db.ObjectId
+  type        SubmissionType
+  name        String
+  email       String
+  studentId   String?
+  phoneNumber String?
+  education   String?
+  department  String?
+  semester    String?
+  message     String
+  createdAt   DateTime       @default(now())
+}
+
+model HomeStat {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  value     String
+  label     String
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model GalleryItem {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  description String   @default("")
+  mediaUrl    String
+  mediaType   String   @default("IMAGE")
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Media {
+  id          String         @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  description String         @default("")
+  url         String
+  category    MediaCategory
+  type        MediaType      @default(IMAGE)
+  placement   MediaPlacement @default(GALLERY)
+  posterUrl   String?
+  order       Int            @default(0)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+}
+
+model MediaSection {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  key         String   @unique
+  eyebrow     String   @default("")
+  title       String
+  description String   @default("")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

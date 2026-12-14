@@ -1,0 +1,155 @@
+{
+  "storySection": {
+    "key": "HOME_STORIES",
+    "eyebrow": "Stories that bring us closer",
+    "title": "See community in motion.",
+    "description": "Meet the people, ideas, and shared experiences that make campus feel more connected."
+  },
+  "media": [
+    {
+      "id": "66a000000000000000000001",
+      "title": "Home page campus hero",
+      "description": "Students walking on a university campus.",
+      "url": "https://assets.mixkit.co/videos/4519/4519-720.mp4",
+      "posterUrl": "https://assets.mixkit.co/videos/4519/4519-thumb-720-0.jpg",
+      "category": "HOME",
+      "type": "VIDEO",
+      "placement": "HOME_HERO",
+      "order": 0
+    },
+    {
+      "id": "66a000000000000000000002",
+      "title": "Shared moments",
+      "description": "Every gathering starts with people showing up for one another.",
+      "url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+      "posterUrl": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85",
+      "category": "HOME",
+      "type": "VIDEO",
+      "placement": "HOME_STORIES",
+      "order": 0
+    },
+    {
+      "id": "66a000000000000000000003",
+      "title": "Learning together",
+      "description": "A shared learning moment between students.",
+      "url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+      "posterUrl": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85",
+      "category": "HOME",
+      "type": "VIDEO",
+      "placement": "HOME_STORIES",
+      "order": 1
+    },
+    {
+      "id": "66a000000000000000000004",
+      "title": "Campus connections",
+      "description": "Students building friendships and community.",
+      "url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+      "posterUrl": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=85",
+      "category": "HOME",
+      "type": "VIDEO",
+      "placement": "HOME_STORIES",
+      "order": 2
+    },
+    {
+      "id": "66a000000000000000000005",
+      "title": "A place to belong",
+      "description": "A welcoming student team exchanging ideas.",
+      "url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+      "posterUrl": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=85",
+      "category": "HOME",
+      "type": "VIDEO",
+      "placement": "HOME_STORIES",
+      "order": 3
+    },
+    {
+      "id": "66a000000000000000000006",
+      "title": "Students collaborating",
+      "description": "Students collaborating around a table.",
+      "url": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=85",
+      "category": "HOME",
+      "type": "IMAGE",
+      "placement": "HOME_INVOLVEMENT",
+      "order": 0
+    },
+    {
+      "id": "66a000000000000000000007",
+      "title": "Students sharing a conversation outdoors",
+      "description": "Students connecting and spending time together on campus.",
+      "url": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85",
+      "category": "ABOUT",
+      "type": "IMAGE",
+      "placement": "GALLERY",
+      "order": 0
+    },
+    {
+      "id": "66a000000000000000000008",
+      "title": "Students working together on campus",
+      "description": "A shared learning moment between students.",
+      "url": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=85",
+      "category": "ABOUT",
+      "type": "IMAGE",
+      "placement": "GALLERY",
+      "order": 1
+    },
+    {
+      "id": "66a000000000000000000009",
+      "title": "Friends spending time together",
+      "description": "Students building friendships and community.",
+      "url": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=85",
+      "category": "ABOUT",
+      "type": "IMAGE",
+      "placement": "GALLERY",
+      "order": 2
+    },
+    {
+      "id": "66a000000000000000000010",
+      "title": "A student team collaborating around a table",
+      "description": "A team sharing ideas and planning together.",
+      "url": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85",
+      "category": "ABOUT",
+      "type": "IMAGE",
+      "placement": "GALLERY",
+      "order": 3
+    },
+    {
+      "id": "66a000000000000000000011",
+      "title": "Students enjoying a campus gathering",
+      "description": "Students spending time together at a campus gathering.",
+      "url": "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=900&q=85",
+      "category": "ABOUT",
+      "type": "IMAGE",
+      "placement": "GALLERY",
+      "order": 4
+    },
+    {
+      "id": "66a000000000000000000012",
+      "title": "A welcoming community event",
+      "description": "A welcoming moment from student community life.",
+      "url": "https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=900&q=85",
+      "category": "ABOUT",
+      "type": "IMAGE",
+      "placement": "GALLERY",
+      "order": 5
+    },
+    {
+      "id": "66a000000000000000000013",
+      "title": "Achievements page hero",
+      "description": "Students gathered together outdoors.",
+      "url": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=85",
+      "category": "ACHIEVEMENTS",
+      "type": "IMAGE",
+      "placement": "ACHIEVEMENTS_HERO",
+      "order": 0
+    },
+    {
+      "id": "66a000000000000000000014",
+      "title": "Students collaborating on a shared project",
+      "description": "A team sharing ideas and planning together.",
+      "url": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85",
+      "category": "ACHIEVEMENTS",
+      "type": "IMAGE",
+      "placement": "ACHIEVEMENTS_FEATURED",
+      "order": 0
+    }
+  ]
+}

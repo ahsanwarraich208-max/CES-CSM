@@ -1,0 +1,30 @@
+import { updateResponsibilityDetails } from "@/app/admin/import-actions";
+﻿import Link from "next/link";
+import { notFound, redirect } from "next/navigation";
+import { ExcelImport } from "@/components/excel-import";
+import { getAdminAccess, hasPermission } from "@/lib/permissions";
+import { prisma } from "@/lib/prisma";
+import { deleteEventResponsibility, deleteResponsibility } from "@/app/admin/actions";
+
+export const dynamic = "force-dynamic";
+export const metadata = { title: "Event responsibilities" };
+export default async function EventResponsibilities({ params }: { params: Promise<{ type: string; id: string }> }) {
+  const access = await getAdminAccess(); if (!access) redirect("/login"); if (!hasPermission(access, "responsibilities.read")) redirect("/admin");
+  const { type, id } = await params; if (!/^[a-f\d]{24}$/i.test(id) || !["public", "internal"].includes(type)) notFound();
+  const eventType = type === "public" ? "PUBLIC" : "INTERNAL";
+  const event = type === "public" ? await prisma.event.findUnique({ where: { id }, select: { title: true, date: true, category: true } }) : await prisma.internalEvent.findUnique({ where: { id }, select: { title: true, date: true, category: true } }); if (!event) notFound();
+  const [rows, legacy] = await Promise.all([prisma.eventResponsibility.findMany({ where: { eventType, eventId: id }, orderBy: { createdAt: "desc" } }), type === "public" ? prisma.responsibility.findMany({ where: { eventId: id }, orderBy: { createdAt: "desc" } }) : Promise.resolve([])]);
+  const documents = rows.filter((row) => row.hasFile), assignments = rows.filter((row) => !row.hasFile);
+  function extras(value: unknown): Record<string, string> { if (Array.isArray(value)) return Object.fromEntries(value.filter((item) => item && typeof item === "object" && typeof item.title === "string" && typeof item.value === "string").map((item) => [item.title, item.value])); if (!value || typeof value !== "object") return {}; return Object.fromEntries(Object.entries(value).filter(([, v]) => typeof v === "string")) as Record<string, string>; }
+  const columns = [...new Set(assignments.flatMap((row) => Object.keys(extras(row.extraFields))))];
+  return <section className="admin-page"><div className="container"><div className="admin-edit-heading"><Link className="admin-back-link" href="/admin?tab=responsibilities">Back to responsibilities</Link><span className="eyebrow">{eventType} EVENT / RESPONSIBILITIES</span><h1>{event.title}</h1><p>{event.category} | {event.date.toLocaleDateString("en-GB", { timeZone: "UTC" })} | {assignments.length + legacy.length} assignments</p></div><section className="admin-panel">
+    <div className="admin-section-heading"><div><h2>Event responsibilities</h2><p>Assignments and documents for this event only.</p></div>{hasPermission(access, "responsibilities.write") && <Link className="button button-outline-dark" href="/admin?tab=responsibilities">Add or edit manually</Link>}</div>
+    {hasPermission(access, "responsibilities.write") && <ExcelImport kind="responsibilities" eventRef={`${eventType}:${id}`} canReplace={hasPermission(access, "responsibilities.delete")} />}
+    {documents.map((document) => <p key={document.id}><a className="button button-outline-dark" href={`/api/admin/files/${document.id}?type=responsibility`} target="_blank" rel="noreferrer">View document: {document.fileName}</a></p>)}
+    <div className="admin-table-wrap cms-table-scroll" tabIndex={0} role="region" aria-label="Event responsibilities table"><table className="admin-table responsibility-table"><thead><tr><th>Name</th><th>Roll number</th><th>Designation</th><th>Department</th><th>Responsibility</th>{columns.map((column) => <th key={column}>{column}</th>)}{(hasPermission(access, "responsibilities.write") || hasPermission(access, "responsibilities.delete")) && <th>Actions</th>}</tr></thead><tbody>
+      {assignments.map((row) => <tr key={row.id}><td>{row.memberName}</td><td>{row.rollNumber || "—"}</td><td>{row.designation || "—"}</td><td>{row.department || "—"}</td><td>{row.duty}</td>{columns.map((column) => <td key={column}>{extras(row.extraFields)[column] || "—"}</td>)}{(hasPermission(access, "responsibilities.write") || hasPermission(access, "responsibilities.delete")) && <td><div className="admin-event-actions">{hasPermission(access, "responsibilities.write") && <details className="responsibility-edit"><summary>Edit</summary><form action={updateResponsibilityDetails} className="responsibility-edit-form"><input type="hidden" name="id" value={row.id} /><input type="hidden" name="eventType" value={eventType} /><input type="hidden" name="eventId" value={id} /><label>Name<input name="memberName" defaultValue={row.memberName} required /></label><label>Roll number<input name="rollNumber" defaultValue={row.rollNumber} /></label><label>Designation<input name="designation" defaultValue={row.designation ?? ""} /></label><label>Department<input name="department" defaultValue={row.department ?? ""} /></label><label>Responsibility<textarea name="duty" defaultValue={row.duty} required /></label><button type="submit">Save</button></form></details>}{hasPermission(access, "responsibilities.delete") && <form action={deleteEventResponsibility}><input type="hidden" name="id" value={row.id} /><button type="submit">Delete</button></form>}</div></td>}</tr>)}
+      {legacy.map((row) => <tr key={row.id}><td>{row.memberName}</td><td>—</td><td>—</td><td>—</td><td>{row.roleDuty}</td>{columns.map((column) => <td key={column}>—</td>)}{(hasPermission(access, "responsibilities.write") || hasPermission(access, "responsibilities.delete")) && <td>{hasPermission(access, "responsibilities.delete") && <form action={deleteResponsibility} className="admin-event-actions"><input type="hidden" name="id" value={row.id} /><button type="submit">Delete</button></form>}</td>}</tr>)}
+      {!assignments.length && !legacy.length && <tr><td colSpan={5 + columns.length + ((hasPermission(access, "responsibilities.write") || hasPermission(access, "responsibilities.delete")) ? 1 : 0)}>No assignments for this event yet.</td></tr>}
+    </tbody></table></div>
+  </section></div></section>;
+}
