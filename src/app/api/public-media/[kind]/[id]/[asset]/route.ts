@@ -6,9 +6,12 @@ const MAX_CHUNK_BYTES = 2 * 1024 * 1024;
 const DATA_URL_PATTERN = /^data:(image\/(?:jpeg|png|webp|gif)|video\/(?:mp4|webm));base64,([a-z0-9+/]+=*)$/i;
 
 function publicMediaResponse(request: Request, bytes: Buffer, mime: string, versioned: boolean) {
-  const cacheControl = versioned
-    ? "public, max-age=31536000, immutable"
-    : "public, s-maxage=3600, stale-while-revalidate=86400";
+  const isVideo = mime.startsWith("video/");
+  const cacheControl = isVideo
+    ? "private, no-store"
+    : versioned
+      ? "public, max-age=31536000, immutable"
+      : "public, s-maxage=3600, stale-while-revalidate=86400";
   const common: Record<string, string> = {
     "Content-Type": mime,
     "Accept-Ranges": "bytes",
